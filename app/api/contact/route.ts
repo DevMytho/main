@@ -1,9 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Lazy singleton: building without RESEND_API_KEY set must not throw at
+// module-eval time; the key is only required when a POST actually happens.
+let resend: Resend | null = null;
+function getResend() {
+  resend ??= new Resend(process.env.RESEND_API_KEY);
+  return resend;
+}
 
 export async function POST(req: NextRequest) {
+  return POST_contact(req);
+}
+
+async function POST_contact(req: NextRequest) {
   try {
     const { name, email, message } = await req.json();
 
@@ -14,7 +24,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const response = await resend.emails.send({
+    const response = await getResend().emails.send({
       from: "Devvv<onboarding@resend.dev>",
       to: "devmytho@gmail.com",
       subject: `New Message from ${name}`,
@@ -37,3 +47,4 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+

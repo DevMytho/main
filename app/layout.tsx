@@ -1,13 +1,18 @@
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "./components/ThemeProvider";
-import CustomCursor from "./components/CustomCursor";
-import { Toaster } from "@/components/ui/toaster";
+import siteConfig from "@/site.config";
 
-const inter = Inter({ subsets: ["latin"] });
+// Full-monospace terminal aesthetic. Variable font keeps the payload small.
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata = {
-  title: "Devvv",
+  title: `${siteConfig.identity.user}@${siteConfig.identity.host}:~`,
+  description: siteConfig.identity.tagline,
   icons: {
     icon: "/favicon.svg",
   },
@@ -19,12 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
+    // Dark terminal theme by default; ThemeToggle flips to the light palette.
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <body className={jetbrainsMono.variable}>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {children}
-          <CustomCursor />
-          <Toaster />
         </ThemeProvider>
       </body>
     </html>

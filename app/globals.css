@@ -3,49 +3,59 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 0 0% 0%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 0 0% 0%;
-    --radius: 0.5rem;
+  :root,
+  .dark {
+    /* DARK — black + #8ba3c5 */
+    --background: 0 0% 0%;
+    --foreground: 215 33% 66%; /* #8ba3c5 */
+    --card: 0 0% 3%;
+    --card-foreground: 215 33% 66%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 215 33% 66%;
+    --primary: 215 33% 66%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 215 33% 66%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 215 20% 50%;
+    --accent: 0 0% 8%;
+    --accent-foreground: 215 33% 66%;
+    --accent-amber: 38 92% 55%;
+    --accent-cyan: 187 70% 60%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 25% 15%;
+    --input: 215 25% 15%;
+    --ring: 215 33% 66%;
+    --radius: 0rem;
+    color-scheme: dark;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+  .light {
+    /* LIGHT — #f0ecdd + #02122f */
+    --background: 47 39% 90%; /* #f0ecdd */
+    --foreground: 219 92% 10%; /* #02122f */
+    --card: 45 33% 93%;
+    --card-foreground: 219 92% 10%;
+    --popover: 45 33% 93%;
+    --popover-foreground: 219 92% 10%;
+    --primary: 219 85% 20%;
+    --primary-foreground: 47 39% 93%;
+    --secondary: 45 25% 86%;
+    --secondary-foreground: 219 92% 10%;
+    --muted: 45 25% 86%;
+    --muted-foreground: 219 40% 35%;
+    --accent: 45 25% 86%;
+    --accent-foreground: 219 92% 10%;
+    --accent-amber: 32 85% 38%;
+    --accent-cyan: 200 85% 32%;
+    --destructive: 0 70% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 219 30% 78%;
+    --input: 219 30% 78%;
+    --ring: 219 85% 20%;
+    --radius: 0rem;
+    color-scheme: light;
   }
 }
 
@@ -53,15 +63,20 @@
   * {
     @apply border-border;
   }
+
   body {
-    @apply bg-background text-foreground;
-    cursor: none;
+    @apply bg-background text-foreground font-mono;
   }
-  a, button, input, textarea, [role="button"] {
-    cursor: none;
-  }
-  a:hover, button:hover, [role="button"]:hover {
-    cursor: none;
+
+  ::selection {
+    @apply bg-primary text-background;
   }
 }
 
+@layer utilities {
+  /* Blinking block cursor for the status line */
+  .terminal-caret::after {
+    content: "█";
+    @apply ml-1 animate-pulse;
+  }
+}
