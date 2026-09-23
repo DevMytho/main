@@ -15,7 +15,7 @@ import ContactForm from "./ContactForm";
   return (
     <section
       id="pane-whoami"
-      className="scroll-mt-14 border-b border-border p-4 md:border-b-0 md:border-r md:p-6"
+      className="scroll-mt-14 border-b border-border p-4 md:border-b-0 md:border-r md:p-6 lg:min-h-0 lg:overflow-y-auto"
     >
       {/* pane header */}
       <div className="mb-4 flex items-baseline gap-2 text-xs text-muted-foreground">
@@ -34,29 +34,12 @@ import ContactForm from "./ContactForm";
         />
       ) : null}
 
-      {/* ASCII banner — fill ONLY the letters with light→dark blue gradient. */}
+      {/* ASCII banner — letters get the themed light→dark gradient via
+          `.banner-ink` (ramp vars live in globals.css and flip per theme, so
+          the letters stay visible on the light background too). */}
       <div aria-hidden="true" className="overflow-x-auto rounded-lg bg-card p-2 text-[7px] leading-[1.15] sm:text-[9px] md:text-[10px] lg:text-[11px]">
-        <pre className="select-none whitespace-pre">
-          {identity.banner.map((line, li) => (
-            <span key={li}>
-              {line.split("").map((ch, ci) => {
-                const nonSpace = line.replace(/\s/g, "");
-                const total = nonSpace.length || 1;
-                const letterIdx = nonSpace.indexOf(ch);
-                const t = total > 1 ? letterIdx / (total - 1) : 0;
-                const light = Math.round(200 + t * 55);
-                const mid = Math.round(225 + t * 30);
-                const dark = Math.round(255);
-                const color = ch === " " ? "inherit" : `rgb(${light}, ${mid}, ${dark})`;
-                return ch === " " ? <span key={ci} className="inline"> </span> : (
-                  <span key={ci} style={{ color }} className="font-bold">
-                    {ch}
-                  </span>
-                );
-              })}
-              {li < identity.banner.length - 1 ? "\n" : ""}
-            </span>
-          ))}
+        <pre className="banner-ink select-none whitespace-pre font-bold">
+          {identity.banner.join("\n")}
         </pre>
       </div>
       <h1 className="sr-only">{identity.name}</h1>

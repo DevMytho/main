@@ -68,7 +68,7 @@ const siteConfig = {
       "Software engineer with hands-on experience building production web applications, backend services, REST APIs, security tooling, and cloud infrastructure. Experienced with Python, JavaScript/TypeScript, Rust, Node.js, PostgreSQL, AWS/Terraform, authentication, networking, and secure software development. Strong in designing, debugging, reviewing, and deploying software across the full development lifecycle. Currently pursuing a BS in Data Science & Applications at IIT Madras.",
     location: "India",
     timezone: "Asia/Kolkata",
-    currentlyBuilding: "an SEO-optimized e-commerce storefront",
+    currentlyBuilding: "oauth-flow-debugger",
     /**
      * Photo slot — intentionally disabled for v1. Flip `enabled` and set
      * `src`/`alt` later; WhoamiPane renders it without any redesign.
@@ -85,6 +85,7 @@ const siteConfig = {
     { id: "whoami", label: "whoami" },
     { id: "projects", label: "projects" },
     { id: "videos", label: "videos" },
+    { id: "medium", label: "medium" },
   ] satisfies PaneLink[],
 
   socials: [
@@ -163,6 +164,8 @@ const siteConfig = {
         { name: "jwt-inspector", description: "Decode & verify JWTs straight from the terminal" },
         { name: "url-services-auditor", repo: "url-audit-service", description: "URL Auditor Service" },
         { name: "vigil", description: "Watching over repo security posture" },
+        { name: "port-scanner", description: "Port Scanner created using python, tkinter and nmap" },
+        { name: "oauth-flow-debugger", description: "OAuth Flow Debugger", status: "wip" }
       ],
     },
     {
@@ -172,9 +175,11 @@ const siteConfig = {
       accent: "cyan",
       repos: [
         { name: "nudge", description: "Habit nudges on Android, built in Kotlin" },
+        { name: "project_chat_application", description: "Real-time messaging app built with Next.js, Socket.IO, Prisma & PostgreSQL" },
         { name: "jarvis", description: "A fully local, offline AI voice assistant built with Tauri + Rust + React." },
-        { name: "pyshooter", description: "A little space shooter built with PyGame" },
-        { name: "ecommerce-site", description: "SEO-optimized e-commerce storefront", status: "wip" },
+        { name: "briefed", description: "A live news sentiment dashboard built in Python" },
+        { name: "shooter", description: "Shooting platformer game built with PyGame" },
+        { name: "codeblocc", description: "Discord bot written in Python with slash commands & moderation" },
       ],
     },
   ] satisfies ProjectSectionConfig[],
@@ -185,9 +190,17 @@ const siteConfig = {
     "jwt-inspector": { description: "Decode & verify JWTs straight from the terminal", language: "TypeScript", stars: 1 },
     "url-services-auditor": { description: "URL Auditor Service", language: "TypeScript", stars: 2 },
     vigil: { description: "Watching over repo security posture", language: "Python", stars: 1 },
+    "port-scanner": { description: "Port Scanner created using python, tkinter and nmap", language: "Python", stars: 3 },
     nudge: { description: "Habit nudges on Android, built in Kotlin", language: "Kotlin", stars: 2 },
+    project_chat_application: {
+      description: "Real-time messaging app built with Next.js, Socket.IO, Prisma & PostgreSQL",
+      language: "TypeScript",
+      stars: 1,
+    },
     jarvis: { description: "A fully local, offline AI voice assistant built with Tauri + Rust + React.", language: "Rust", stars: 1 },
-    pyshooter: { description: "A little space shooter built with PyGame", language: "Python", stars: 0 },
+    briefed: { description: "A live news sentiment dashboard built in Python", language: "Python", stars: 1 },
+    shooter: { description: "Shooting platformer game built with PyGame", language: "Python", stars: 2 },
+    codeblocc: { description: "Discord bot written in Python with slash commands & moderation", language: "Python", stars: 2 },
   } satisfies Record<string, FallbackRepo>,
 
   videos: {
@@ -198,6 +211,21 @@ const siteConfig = {
     maxItems: 6,
     /** Revalidate the RSS feed every 45 minutes. */
     revalidateMinutes: 45,
+  },
+
+  /** Medium profile RSS — feeds the `medium` pane (section 05). */
+  medium: {
+    /** NOTE: `medium.com/@user/rss` 404s — the feed lives at `/feed/@user`. */
+    feedUrl: "https://medium.com/feed/@devmytho",
+    profileUrl: "https://medium.com/@devmytho",
+    handle: "@devmytho",
+    maxItems: 5,
+    /**
+     * Keep this short: Medium's own feed lags publish by a few minutes, and
+     * this window stacks on top of it (dev) — in prod the page-level
+     * `revalidate` in app/page.tsx also caps how fast a new post appears.
+     */
+    revalidateMinutes: 15,
   },
 } as const;
 

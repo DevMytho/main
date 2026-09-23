@@ -5,7 +5,7 @@ export default function SkillsPane({ skills }: { skills: SkillGroup[] }) {
   return (
     <section
       id="pane-skills"
-      className="scroll-mt-14 border-b border-border p-4 md:border-b-0 md:border-r md:p-6"
+      className="scroll-mt-14 border-b border-border p-4 md:border-b-0 md:border-r md:p-6 lg:min-h-0 lg:overflow-y-auto"
     >
       <div className="mb-4 flex items-baseline gap-2 text-xs text-muted-foreground">
         <span className="text-primary">02</span>

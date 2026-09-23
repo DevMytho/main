@@ -3,12 +3,16 @@ import type { Config } from "tailwindcss";
 export default {
     darkMode: ["class"],
     content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
+      maxWidth: {
+        /* Layout shell for the 5-pane terminal grid — full-bleed up to
+           1920px, so every pane gets ~384px on a full-HD screen (the old
+           1280px cap squeezed them to 256px). Capped for ultrawide. */
+        shell: "1920px",
+      },
       fontFamily: {
         mono: [
           "var(--font-jetbrains-mono)",

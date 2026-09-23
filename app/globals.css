@@ -28,6 +28,9 @@
     --input: 215 25% 15%;
     --ring: 215 33% 66%;
     --radius: 0rem;
+    /* ASCII banner ramp — pale blue → white (readable on black) */
+    --banner-from: 200 225 255;
+    --banner-to: 255 255 255;
     color-scheme: dark;
   }
 
@@ -55,6 +58,10 @@
     --input: 219 30% 78%;
     --ring: 219 85% 20%;
     --radius: 0rem;
+    /* ASCII banner ramp — navy → medium blue so letters stand off the cream
+       background instead of blending into it */
+    --banner-from: 23 54 107;
+    --banner-to: 64 106 176;
     color-scheme: light;
   }
 }
@@ -78,5 +85,19 @@
   .terminal-caret::after {
     content: "█";
     @apply ml-1 animate-pulse;
+  }
+
+  /* ASCII banner lettering: horizontal gradient painted only on the glyphs.
+     The ramp comes from the --banner-from/--banner-to vars so each theme
+     picks its own colors (see the :root/.dark and .light blocks above). */
+  .banner-ink {
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--banner-from)),
+      rgb(var(--banner-to))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }

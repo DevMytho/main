@@ -28,7 +28,7 @@ export default function StatusBar() {
 
   return (
     <footer className="sticky bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-9 max-w-7xl items-center gap-x-4 overflow-x-auto px-4 text-xs text-muted-foreground">
+      <div className="mx-auto flex h-9 max-w-shell items-center gap-x-4 overflow-x-auto px-4 text-xs text-muted-foreground">
         <span className="shrink-0">
           <span aria-hidden="true" className="mr-1">📍</span>
           {siteConfig.identity.location}

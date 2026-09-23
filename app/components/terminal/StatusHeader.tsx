@@ -14,7 +14,7 @@ export default function StatusHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-10 max-w-7xl items-center gap-4 overflow-x-auto px-4 text-xs sm:text-sm">
+      <div className="mx-auto flex h-10 max-w-shell items-center gap-4 overflow-x-auto px-4 text-xs sm:text-sm">
         <span className="shrink-0 text-muted-foreground">
           <span className="text-primary">❯</span> {siteConfig.identity.host}
         </span>

@@ -12,7 +12,10 @@ export default async function VideosPane() {
   const videos = await getLatestVideos();
 
   return (
-    <section id="pane-videos" className="scroll-mt-14 border-b border-border p-4 md:border-b-0 md:border-r md:p-6">
+    <section
+      id="pane-videos"
+      className="scroll-mt-14 border-b border-border p-4 md:border-b-0 md:border-r md:p-6 lg:min-h-0 lg:overflow-y-auto"
+    >
       <div className="mb-4 flex items-baseline gap-2 text-xs text-muted-foreground">
         <span className="text-primary">04</span>
         <span>:</span>
