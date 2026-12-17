@@ -40,6 +40,10 @@ export interface ProjectSectionConfig {
   title: string;
   accent: "amber" | "cyan";
   repos: ProjectEntry[];
+  /** Keywords matched against a repo's README/description to auto-classify it into this section. */
+  keywords?: string[];
+  /** GitHub topics that map a repo into this section. */
+  topics?: string[];
 }
 
 export interface PaneLink {
@@ -68,7 +72,7 @@ const siteConfig = {
       "Software engineer with hands-on experience building production web applications, backend services, REST APIs, security tooling, and cloud infrastructure. Experienced with Python, JavaScript/TypeScript, Rust, Node.js, PostgreSQL, AWS/Terraform, authentication, networking, and secure software development. Strong in designing, debugging, reviewing, and deploying software across the full development lifecycle. Currently pursuing a BS in Data Science & Applications at IIT Madras.",
     location: "India",
     timezone: "Asia/Kolkata",
-    currentlyBuilding: "oauth-flow-debugger",
+    currentlyBuilding: "computational research",
     /**
      * Photo slot — intentionally disabled for v1. Flip `enabled` and set
      * `src`/`alt` later; WhoamiPane renders it without any redesign.
@@ -151,35 +155,101 @@ const siteConfig = {
     user: "devmytho",
     /** Cache live repo data for 30 min. Optional GITHUB_TOKEN env var raises the rate limit. */
     revalidateMinutes: 30,
+    /**
+     * Auto-feature every public repo not listed in `projectSections`.
+     * New repos appear at the end of the last section (newest push first)
+     * with no config change needed.
+     */
+    autoFeature: true,
+    /** Skip forks when auto-featuring. */
+    excludeForks: true,
+    /** Repo names to never auto-feature (case-insensitive). */
+    exclude: [
+      "project_chat_application",
+      "url-audit-service",
+      "profile",
+      "Brewdies",
+      "codeblocc",
+      "website-deploy",
+      "main",
+      "astera",
+    ] as string[],
   },
 
   projectSections: [
     {
-      id: "appsec",
+      id: "research",
       index: "02",
-      title: "appsec/",
+      title: "research/",
       accent: "amber",
+      keywords: [
+        "research", "mathematical", "computation", "monte carlo", "fourier",
+        "signal processing", "quant", "finance", "sharpe", "dsr", "psr",
+        "derivation", "paper", "simulation", "numerical", "statistics",
+        "probability", "audio denoising", "spectral", "backtest", "null world",
+      ],
+      topics: [
+        "dsr", "monte-carlo", "psr", "sharpe-ratio", "fourier-transform",
+        "signal-processing", "audio-denoising", "research", "quant", "finance", "math",
+      ],
+      repos: [
+        { name: "FakeBitcoinTrap", description: "Quant finance research: deflated Sharpe ratio and Monte Carlo null worlds" },
+        { name: "spectraclean", description: "Fourier-domain audio denoising, built from the maths up" },
+      ],
+    },
+    {
+      id: "appsec",
+      index: "03",
+      title: "appsec/",
+      accent: "cyan",
+      keywords: [
+        "security", "vulnerability", "audit", "rls", "jwt", "oauth", "oidc",
+        "port scan", "nmap", "pentest", "exploit", "injection", "xss", "csrf",
+        "cryptography", "firewall", "threat", "cve", "scanner", "owasp",
+        "supabase", "postgres", "row level", "token", "cybersecurity",
+      ],
+      topics: [
+        "appsec", "security", "rls", "supabase", "postgresql", "jwt", "oauth",
+        "oidc", "scanner", "nmap", "network", "pentest",
+      ],
       repos: [
         { name: "rls-auditor", description: "Scanner for Postgres/Supabase tables" },
         { name: "jwt-inspector", description: "Decode & verify JWTs straight from the terminal" },
-        { name: "url-services-auditor", repo: "url-audit-service", description: "URL Auditor Service" },
-        { name: "vigil", description: "Watching over repo security posture" },
         { name: "port-scanner", description: "Port Scanner created using python, tkinter and nmap" },
-        { name: "oauth-flow-debugger", description: "OAuth Flow Debugger", status: "wip" }
+        { name: "oauth-flow-debugger", description: "OAuth Flow Debugger" },
+      ],
+    },
+    {
+      id: "data",
+      index: "04",
+      title: "data-ml/",
+      accent: "amber",
+      keywords: [
+        "data science", "machine learning", "anomaly", "fraud", "sentiment",
+        "nlp", "neural network", "dataset", "prediction", "classification",
+        "regression", "clustering", "pandas", "numpy", "scikit", "training",
+        "inference", "vader", "isolation forest", "newsapi", "sentiment analysis",
+      ],
+      topics: [
+        "ml", "machine-learning", "data-science", "nlp", "sentiment",
+        "anomaly-detection", "fraud", "ai", "llm", "python",
+      ],
+      repos: [
+        { name: "vigil", description: "Streaming anomaly detection for credit-card fraud" },
+        { name: "briefed", description: "A live news sentiment dashboard built in Python" },
       ],
     },
     {
       id: "other",
-      index: "03",
+      index: "05",
       title: "other/",
       accent: "cyan",
+      keywords: [],
+      topics: [],
       repos: [
         { name: "nudge", description: "Habit nudges on Android, built in Kotlin" },
-        { name: "project_chat_application", description: "Real-time messaging app built with Next.js, Socket.IO, Prisma & PostgreSQL" },
         { name: "jarvis", description: "A fully local, offline AI voice assistant built with Tauri + Rust + React." },
-        { name: "briefed", description: "A live news sentiment dashboard built in Python" },
         { name: "shooter", description: "Shooting platformer game built with PyGame" },
-        { name: "codeblocc", description: "Discord bot written in Python with slash commands & moderation" },
       ],
     },
   ] satisfies ProjectSectionConfig[],
@@ -201,6 +271,11 @@ const siteConfig = {
     briefed: { description: "A live news sentiment dashboard built in Python", language: "Python", stars: 1 },
     shooter: { description: "Shooting platformer game built with PyGame", language: "Python", stars: 2 },
     codeblocc: { description: "Discord bot written in Python with slash commands & moderation", language: "Python", stars: 2 },
+    "FakeBitcoinTrap": { description: "Quant finance research: deflated Sharpe ratio and Monte Carlo null worlds", language: "Python", stars: 1 },
+    spectraclean: { description: "Fourier-domain audio denoising, built from the maths up", language: "Python", stars: 2 },
+    "website-deploy": { description: "Wayne Citadel: Next.js site for infra & security storytelling", language: "TypeScript", stars: 0 },
+    astera: { description: "All Files for Astera", language: "TypeScript", stars: 2 },
+    Brewdies: { description: "Official website of Bréwdies", language: "HTML", stars: 2 },
   } satisfies Record<string, FallbackRepo>,
 
   videos: {
